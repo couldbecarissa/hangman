@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hangman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app-card">
+
+  <div class="app-top">
+    <p class="eyebrow">Game Night</p>
+    <h1 class="title">Hangman</h1>
+    <p class="subtitle">One word, one gallows each. Guess a letter: only your own noose takes the fall.</p>
+    <div class="scoreboard" id="scoreboard" hidden>
+      <div class="scores" id="scores"></div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- SETUP -->
+  <section id="setupScreen" class="app-body">
+    <div class="player-count-row">
+      <span class="label-caps">Players</span>
+      <div class="stepper">
+        <button type="button" id="decPlayers" class="stepper-btn" aria-label="Fewer players">&minus;</button>
+        <span id="playerCount" class="stepper-count">3</span>
+        <button type="button" id="incPlayers" class="stepper-btn" aria-label="More players">+</button>
+      </div>
+    </div>
+    <div class="setup-grid" id="nameFields"></div>
+    <button id="startBtn" class="btn-primary">Start Game Night</button>
+  </section>
+
+  <!-- ROUND -->
+  <section id="roundScreen" class="app-body" hidden>
+    <div class="hint-row">
+      <span class="label-caps" id="roundLabel">Round</span>
+      <button id="hintBtn" class="btn-ghost">Show hint</button>
+    </div>
+    <p class="hint-text" id="hintText" hidden></p>
+
+    <p class="turn-banner" id="turnBanner"></p>
+
+    <div class="word-display" id="wordDisplay"></div>
+
+    <hr class="divider" />
+
+    <h2 class="section-heading">Pick a letter</h2>
+    <div class="panels" id="panels"></div>
+  </section>
+
+  <div class="tip-bar">Tip: each letter can be claimed by only one player per turn. Wrong guesses carry over between words: 10 misses and you're out for good.</div>
+</div>
+
+<!-- ROUND END OVERLAY -->
+<div id="roundEndOverlay" class="overlay" hidden>
+  <div class="app-card overlay-card">
+    <p class="eyebrow" id="roundEndEyebrow"></p>
+    <h2 class="title overlay-title" id="roundEndTitle"></h2>
+    <p class="reveal-word" id="roundEndWord"></p>
+    <p class="reveal-def" id="roundEndDef"></p>
+    <hr class="divider" />
+    <div class="survivors" id="roundEndSurvivors"></div>
+    <button id="nextRoundBtn" class="btn-primary">Next Word</button>
+  </div>
+</div>
+
+<template id="panelTemplate">
+  <div class="panel">
+    <div class="panel-header">
+      <span class="player-name"></span>
+      <span class="player-status">Standing</span>
+    </div>
+    <div class="gallows-stage">
+      <svg class="hangman-svg" viewBox="0 0 120 150">
+        <line x1="10" y1="145" x2="90" y2="145" class="gallows" />
+        <line x1="30" y1="145" x2="30" y2="10" class="gallows" />
+        <line x1="30" y1="10" x2="80" y2="10" class="gallows" />
+        <line x1="80" y1="10" x2="80" y2="25" class="rope" />
+        <circle cx="80" cy="38" r="13" class="part part-head" />
+        <line x1="80" y1="51" x2="80" y2="90" class="part part-body" />
+        <line x1="80" y1="60" x2="60" y2="80" class="part part-arm-left" />
+        <line x1="80" y1="60" x2="100" y2="80" class="part part-arm-right" />
+        <line x1="80" y1="90" x2="62" y2="120" class="part part-leg-left" />
+        <line x1="80" y1="90" x2="98" y2="120" class="part part-leg-right" />
+      </svg>
+    </div>
+    <div class="attempts-row">
+      <span class="label-caps">Attempts</span>
+      <div class="attempts-dots"></div>
+    </div>
+    <div class="letter-grid"></div>
+  </div>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>
